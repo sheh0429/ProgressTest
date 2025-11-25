@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="ProgressTest.MainPage"
+             BackgroundColor="#1c1c1c">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <Label Text="&lt;" TextColor="Gray" FontSize="24"/>
+                <Label Text="Overview" TextColor="Gray" HorizontalOptions="Center" VerticalOptions="Center"/>
+                <Label Text=":" TextColor="Gray" FontSize="24" Grid.Column="2"/>
+            </Grid>
+
+            <Border Stroke="Orange"
+                    StrokeThickness="2"
+                    HeightRequest="100"
+                    WidthRequest="100"
+                    HorizontalOptions="Center"
+                    StrokeShape="RoundRectangle 50">
+                <Image Source="vangogh.jpg" 
+                       Aspect="AspectFill"
+                       HeightRequest="100"
+                       WidthRequest="100"/>
+            </Border>
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Vincent van Gogh" 
+                       TextColor="White" 
+                       FontSize="22" 
+                       FontAttributes="Bold" 
+                       HorizontalOptions="Center"/>
+                <Label Text="Dutch, 1853 - 1890" 
+                       TextColor="Gray" 
+                       FontSize="12" 
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout>
+                <Label Text="Was a Dutch Post-Impressionist painter who is among the most famous and influential..." 
+                       TextColor="LightGray" 
+                       FontSize="14"
+                       MaxLines="2" 
+                       LineBreakMode="TailTruncation"/>
+
+                <toolkit:Expander>
+                    <toolkit:Expander.Header>
+                        <Label Text="Read More" 
+                               TextColor="Orange" 
+                               FontAttributes="Bold"
+                               FontSize="14"
+                               Margin="0,2,0,0"/>
+                    </toolkit:Expander.Header>
+
+                    <toolkit:Expander.Content>
+                        <Label Text="He created about 2,100 artworks, including around 860 oil paintings, most of which date from the last two years of his life."
+                               TextColor="LightGray"
+                               FontSize="14"
+                               Padding="0,10,0,0"/>
+                    </toolkit:Expander.Content>
+                </toolkit:Expander>
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="5">
+                <Label Text="$7.5m" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" Grid.Column="0"/>
+                <Label Text="$3.5m" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" Grid.Column="1"/>
+                <Label Text="+598%" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" Grid.Column="2"/>
+                <Label Text="12"    TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" Grid.Column="3"/>
+
+                <Label Text="Record" TextColor="Gray" FontSize="12" HorizontalOptions="Center" Grid.Row="1" Grid.Column="0"/>
+                <Label Text="Average" TextColor="Gray" FontSize="12" HorizontalOptions="Center" Grid.Row="1" Grid.Column="1"/>
+                <Label Text="General" TextColor="Gray" FontSize="12" HorizontalOptions="Center" Grid.Row="1" Grid.Column="2"/>
+                <Label Text="Items"   TextColor="Gray" FontSize="12" HorizontalOptions="Center" Grid.Row="1" Grid.Column="3"/>
+            </Grid>
+
+            <Label Text="Other Van Gogh Works" 
+                   TextColor="White" 
+                   FontSize="16" 
+                   FontAttributes="Bold" 
+                   Margin="0,10,0,0"/>
+
+            <CollectionView ItemsSource="{Binding Artworks}"
+                            HeightRequest="800">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical" Span="2" VerticalItemSpacing="15" HorizontalItemSpacing="15"/>
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout Spacing="5">
+                            <Frame CornerRadius="10" 
+                                   Padding="0" 
+                                   IsClippedToBounds="True" 
+                                   HeightRequest="{Binding CardHeight}" 
+                                   BorderColor="Transparent">
+                                <Image Source="{Binding ImageName}" 
+                                       Aspect="AspectFill"
+                                       HeightRequest="{Binding CardHeight}"/>
+                            </Frame>
+
+                            <Label Text="{Binding Title}" TextColor="White" FontSize="13" LineBreakMode="TailTruncation"/>
+                            <Label Text="{Binding Price}" TextColor="Gray" FontSize="12"/>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
